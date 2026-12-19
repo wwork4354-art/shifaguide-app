@@ -7,6 +7,7 @@ interface HeaderProps {
   savedCount: number;
   onNavigateSection: (section: 'desi' | 'angrezi' | 'safety') => void;
   onOpenSaved: () => void;
+  onOpenProfile: () => void;
   onOpenAi: () => void;
 }
 
@@ -15,6 +16,7 @@ export function Header({
   savedCount,
   onNavigateSection,
   onOpenSaved,
+  onOpenProfile,
   onOpenAi,
 }: HeaderProps) {
   const t = UI_TEXT[lang];
@@ -29,7 +31,7 @@ export function Header({
           {t.brand}
         </a>
 
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#47554C]">
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#47554C]">
           <button
             type="button"
             onClick={() => onNavigateSection('desi')}
@@ -57,6 +59,13 @@ export function Header({
             className="hover:text-[#161E19] transition-colors whitespace-nowrap shrink-0 cursor-pointer underline-offset-4 hover:underline"
           >
             {t.navSafety}
+          </button>
+          <button
+            type="button"
+            onClick={onOpenProfile}
+            className="text-[#14532D] font-semibold hover:text-[#0F3F22] transition-colors whitespace-nowrap shrink-0 cursor-pointer underline-offset-4 hover:underline"
+          >
+            Salman Jatt
           </button>
         </nav>
 

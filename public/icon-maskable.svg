@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Full-bleed background for maskable safe-zone cropping -->
+  <rect width="512" height="512" fill="#14532D"/>
+  <!-- Safe zone ~70% centered (15% padding all sides) -->
+  <g transform="translate(256 256) scale(0.72) translate(-256 -256)">
+    <path d="M256 106 C348 134 398 208 378 298 C358 378 298 408 256 408 C214 408 154 378 134 298 C114 208 164 134 256 106 Z" fill="#F8F9F8"/>
+    <rect x="234" y="198" width="44" height="128" rx="12" fill="#14532D"/>
+    <rect x="192" y="240" width="128" height="44" rx="12" fill="#14532D"/>
+    <path d="M256 146 L256 178" stroke="#14532D" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

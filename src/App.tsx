@@ -24,6 +24,9 @@ import { MedicineCard } from './components/MedicineCard';
 import { DetailModal } from './components/DetailModal';
 import { SavedDrawer } from './components/SavedDrawer';
 import { AiHelperDrawer } from './components/AiHelperDrawer';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { ProfileModal } from './components/ProfileModal';
+import { OfflineBanner } from './components/OfflineBanner';
 
 const BOOKMARKS_KEY = 'shifaguide_bookmarks_v1';
 const LANG_KEY = 'shifaguide_lang_v1';
@@ -48,6 +51,7 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [selectedDetail, setSelectedDetail] = useState<DetailSelection>(null);
   const [savedOpen, setSavedOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
   const [aiContext, setAiContext] = useState<AiContextInfo | null>(null);
   const [aiInitialQuery, setAiInitialQuery] = useState<{ text: string; viaVoice?: boolean; id: number } | null>(null);
@@ -316,6 +320,7 @@ export default function App() {
         savedCount={bookmarks.length}
         onNavigateSection={handleNavigateSection}
         onOpenSaved={() => setSavedOpen(true)}
+        onOpenProfile={() => setProfileOpen(true)}
         onOpenAi={openAiGeneral}
       />
 
@@ -428,6 +433,21 @@ export default function App() {
                   )}
                 </div>
               )}
+
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <PWAInstallButton lang={lang} variant="secondary" showInstalledBadge />
+
+                <button
+                  type="button"
+                  onClick={() => setProfileOpen(true)}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#161E19] bg-white hover:bg-[#F2F5F2] border border-[#CFD6CF] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span className="w-5 h-5 rounded-full bg-[#14532D] text-white text-[10px] font-serif font-semibold inline-flex items-center justify-center shrink-0">
+                    SJ
+                  </span>
+                  <span>Salman Jatt</span>
+                </button>
+              </div>
 
               <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2">
                 <button
@@ -814,13 +834,21 @@ export default function App() {
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-1 max-w-xl">
             <p className="font-serif text-lg font-semibold text-[#161E19]">
-              {t.brand}
+              {t.brand} · <span className="font-normal text-[#14532D]">Salman Jatt</span>
             </p>
             <p className="text-xs text-[#526056] leading-relaxed">
               {t.footerNote}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#47554C]">
+          <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#47554C]">
+            <PWAInstallButton lang={lang} variant="secondary" />
+            <button
+              type="button"
+              onClick={() => setProfileOpen(true)}
+              className="text-[#14532D] font-semibold hover:underline cursor-pointer"
+            >
+              Salman Jatt
+            </button>
             <button
               type="button"
               onClick={() => handleNavigateSection('desi')}
@@ -888,6 +916,20 @@ export default function App() {
         onClose={() => setAiOpen(false)}
         onClearContext={() => setAiContext(null)}
       />
+
+      <ProfileModal
+        open={profileOpen}
+        lang={lang}
+        savedCount={bookmarks.length}
+        totalDesi={DESI_REMEDIES.length}
+        totalAngrezi={ANGREZI_MEDICINES.length}
+        onClose={() => setProfileOpen(false)}
+        onOpenSaved={() => setSavedOpen(true)}
+        onToggleLang={() => setLang(lang === 'ur' ? 'en' : 'ur')}
+        onOpenAi={openAiGeneral}
+      />
+
+      <OfflineBanner lang={lang} />
     </div>
   );
 }
