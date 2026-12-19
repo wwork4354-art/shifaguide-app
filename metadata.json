@@ -1,0 +1,6 @@
+{
+  "name": "ShifaGuide — Desi Elaaj & Angrezi Dawa",
+  "description": "Authentic Desi home remedies (totke) for men, women, children, and elderly alongside clear, safe Angrezi medicine guides showing how, when, and why to take each medicine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
